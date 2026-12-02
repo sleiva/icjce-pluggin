@@ -15,7 +15,7 @@ files = [ROOT / p for p in ('plugin.json', 'mcp.json', '.mcp.json',
          '.claude-plugin/marketplace.json', 'README.md',
          'integrations/codex/config.toml.example')]
 allowed_suffixes = {'.md', '.mjs', '.html', '.js', '.json', '.png'}
-files += sorted(path for path in (ROOT / 'skills').rglob('*') if path.is_file() and path.suffix in allowed_suffixes)
+files += sorted(path for base in ('skills', 'hooks') for path in (ROOT / base).rglob('*') if path.is_file() and path.suffix in allowed_suffixes)
 for path in files:
     if path.is_symlink() or not path.is_file() or not path.resolve().is_relative_to(ROOT):
         raise ValueError(f'Unsafe package member: {path}')

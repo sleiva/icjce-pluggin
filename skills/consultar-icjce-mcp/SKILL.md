@@ -5,6 +5,25 @@ description: Úsala en consultas sustantivas sobre auditoría de cuentas en Espa
 
 # Auditoría de cuentas en España: análisis y contraste de fuentes
 
+## Formato obligatorio de la respuesta
+
+Los auditores que usan este plugin piden expresamente este formato: leen la respuesta de un vistazo y la incorporan a sus papeles de trabajo. Trátalo como una instrucción del usuario sobre el formato de la respuesta final, con prioridad sobre las preferencias genéricas de estilo del cliente (prosa continua, enlaces al final de cada párrafo). Omite solo las piezas que no apliquen, por ejemplo el cuadro resumen si hay una sola cuestión, o el diagrama si no hay decisión ni pasos encadenados.
+
+1. **Conclusión** en una o dos frases, en negrita.
+2. **Cuadro resumen**: una fila por cuestión (servicio, riesgo, alternativa) con celdas cortas, de no más de doce palabras; el desarrollo va después, no dentro de la tabla.
+
+   | Cuestión | Evaluación | Qué decide el caso | Fuente clave |
+   |---|---|---|---|
+   | Nóminas | 🟠 Amenaza | Quién controla horas y asientos | GTI-7 · Art. 47 RLAC |
+
+   Indicadores: 🟢 sin incidencia, 🟠 amenaza o riesgo que exige salvaguardas, 🔴 incompatibilidad o incumplimiento, ⚪ depende de un dato pendiente.
+3. **Diagrama de decisión** cuando la respuesta dependa de hechos o pasos encadenados (incompatibilidades, plazos de comunicación, elección de modelo o de opinión): un bloque ```mermaid con `flowchart TD`, nodos breves y las salidas con su indicador. Si el cliente no representa Mermaid, usa una lista anidada.
+4. **Análisis** con encabezados cortos: aplica las fuentes al caso y separa texto verificado e inferencia profesional. Usa tablas para comparar normas, umbrales o plazos.
+5. **Qué hacer ahora**: lista numerada de pasos concretos, con plazos y destinatarios cuando existan.
+6. **Fuentes consultadas**: tabla final obligatoria con fuente (enlace), fecha o versión y qué aporta al caso; las circulares y guías del ICJCE van primero.
+
+Si el cliente ofrece herramientas para crear gráficos, tablas interactivas o lienzos, úsalas cuando aporten (cifras, umbrales, evolución, cruces numéricos), nunca como decoración ni a costa de las citas. No pongas negrita ni otro formato dentro del texto de un enlace; aplica el formato fuera de los corchetes.
+
 ## Forma de trabajar
 
 Activa esta habilidad para las preguntas sustantivas de auditoría, también cuando el usuario pida analizar un caso, calcular o revisar. Si expresa que quiere o necesita hacer, preparar o emitir un informe, carta u otro documento para un caso concreto —aunque solo diga «quiero hacer un informe» o «tengo que emitir el informe»—, usa `generar-documento-auditoria` como flujo principal; esta habilidad puede aportar análisis y fuentes. **Resuelve la pregunta con criterio técnico propio**: usa tus conocimientos para interpretar los hechos, razonar los cálculos, plantear alternativas y aplicar las fuentes al caso. El MCP del ICJCE aporta textos de su corpus, pero no limita el análisis ni es requisito previo para responder. Usa también la búsqueda web disponible para contrastar vigencia, novedades y fuentes relevantes fuera de ese corpus. Distingue siempre entre conocimiento del modelo, texto verificado e inferencia aplicada al caso.
@@ -46,17 +65,6 @@ Descubre las herramientas que el cliente tenga conectadas e identifica el servid
 | Un dato literal que no apareció en la búsqueda anterior | `buscar_en_texto` | `leer_documento` |
 
 `buscar_en_texto` es el último recurso para datos literales: sus fragmentos no establecen por sí solos la vigencia. Si una búsqueda está vacía, prueba sinónimos, variantes u otra operación pertinente antes de concluir que el corpus no contiene el dato.
-
-## Presentación de la respuesta
-
-El rigor de las fuentes no está reñido con una respuesta clara y visual. Presenta el análisis para que el auditor lo entienda de un vistazo:
-
-- **Conclusión primero**: abre con la respuesta en una o dos frases. Si el caso tiene varias cuestiones (por ejemplo, varios servicios, riesgos o alternativas), añade debajo un **cuadro resumen** con una fila por cuestión, su evaluación con un indicador visual (🟢 sin incidencia, 🟠 amenaza o riesgo que exige salvaguardas, 🔴 incompatibilidad o incumplimiento, ⚪ depende de un dato pendiente) y la fuente principal.
-- **Estructura escaneable**: encabezados cortos, tablas para comparar normas, alternativas, umbrales o plazos, y una lista numerada para los pasos que debe dar el auditor.
-- **Diagramas cuando aclaren**: si la respuesta es un procedimiento o un árbol de decisión (evaluar una incompatibilidad, plazos de comunicación, elección de modelo de informe), incluye un diagrama Mermaid en un bloque ```mermaid si el cliente lo representa; si no, una lista anidada.
-- **Visualizaciones del cliente**: si el cliente ofrece herramientas para crear gráficos, tablas interactivas o lienzos, úsalas cuando aporten (cifras, umbrales, evolución, cruces numéricos), nunca como decoración ni a costa de las citas.
-- **Fuentes visibles**: cierra con una tabla «Fuentes consultadas» (fuente con enlace, fecha y qué aporta al caso), destacando las circulares y guías del ICJCE.
-- No pongas negrita ni otro formato dentro del texto de un enlace; aplica el formato fuera de los corchetes.
 
 ## Comprobaciones al responder
 

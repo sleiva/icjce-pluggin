@@ -1,6 +1,6 @@
 {
   "name": "icjce-auditoria",
-  "version": "0.7.6",
+  "version": "0.7.7",
   "description": "Asistente de auditoría en España con el MCP del ICJCE: consulta normativa, prepara documentos mediante formularios HTML exportables a DOCX o PDF y revisa la memoria de las cuentas anuales frente a su marco contable.",
   "author": {
     "name": "sergioleivaortega",
@@ -24,5 +24,6 @@
     "capabilities": []
   },
   "skills": "./skills",
-  "mcpServers": "./.mcp.json"
+  "mcpServers": "./.mcp.json",
+  "hooks": "./hooks/hooks.json"
 }

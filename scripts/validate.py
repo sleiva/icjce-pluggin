@@ -69,10 +69,16 @@ def validate():
                      'assets/evaluator.js', 'assets/numbers.js', 'assets/docx.js', 'assets/tabular.js', 'assets/icjce-logo.png',
                      'examples/carta-encargo.json', 'references/esquema-json.md'):
         assert (renderer / relative).is_file(), relative
-    tests = sorted(str(path) for path in (ROOT / 'tests/generar-documento').glob('*.test.mjs'))
-    assert tests, 'Faltan las pruebas del renderizador'
+    hooks = read('hooks/hooks.json')['hooks']
+    assert list(hooks) == ['UserPromptSubmit'], 'Solo se admite el hook UserPromptSubmit'
+    command = hooks['UserPromptSubmit'][0]['hooks'][0]['command']
+    assert command == 'node "${CLAUDE_PLUGIN_ROOT}/hooks/formato-auditoria.mjs"', command
+    assert (ROOT / 'hooks/formato-auditoria.mjs').is_file()
+    assert codex.get('hooks') == './hooks/hooks.json', 'Codex debe declarar los hooks'
+    tests = sorted(str(path) for base in ('tests/generar-documento', 'tests/hooks') for path in (ROOT / base).glob('*.test.mjs'))
+    assert tests, 'Faltan las pruebas del renderizador y del hook'
     subprocess.run(['node', '--test', *tests], cwd=ROOT, check=True)
-    print('OK: plugin schemas; OpenCode and Hermes MCP; metadata, marketplace, all three skills, renderer assets and tests')
+    print('OK: plugin schemas; OpenCode and Hermes MCP; metadata, marketplace, all three skills, renderer assets, hook and tests')
 
 if __name__ == '__main__':
     validate()

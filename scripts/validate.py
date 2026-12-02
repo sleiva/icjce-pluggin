@@ -74,7 +74,7 @@ def validate():
     command = hooks['UserPromptSubmit'][0]['hooks'][0]['command']
     assert command == 'node "${CLAUDE_PLUGIN_ROOT}/hooks/formato-auditoria.mjs"', command
     assert (ROOT / 'hooks/formato-auditoria.mjs').is_file()
-    assert codex.get('hooks') == './hooks/hooks.json', 'Codex debe declarar los hooks'
+    assert codex.get('hooks') == {'hooks': hooks}, 'Codex debe declarar en su manifiesto los mismos hooks'
     tests = sorted(str(path) for base in ('tests/generar-documento', 'tests/hooks') for path in (ROOT / base).glob('*.test.mjs'))
     assert tests, 'Faltan las pruebas del renderizador y del hook'
     subprocess.run(['node', '--test', *tests], cwd=ROOT, check=True)

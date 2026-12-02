@@ -184,8 +184,9 @@ Referencias: [Hermes Desktop](https://hermes-agent.nousresearch.com/docs/user-gu
    cliente lo representa, un diagrama Mermaid o una visualización cuando aclaran, y cierra con
    las fuentes consultadas. Los enlaces no llevan negrita dentro del texto.
    En Codex y Claude Code, el hook `UserPromptSubmit` del plugin (`hooks/formato-auditoria.mjs`)
-   añade estas pautas a las consultas de auditoría. Codex solo lo ejecuta después de que el
-   usuario confíe en él; en los chats web conectados por OAuth no hay hooks.
+   añade estas pautas a las consultas de auditoría. Claude Code lo lee de `hooks/hooks.json`;
+   Codex, del campo `hooks` de `.codex-plugin/plugin.json`, y solo lo ejecuta después de que el
+   usuario lo apruebe en Ajustes → Hooks. En los chats web conectados por OAuth no hay hooks.
 
 La validación estática no prueba las respuestas normativas. El 01-10-2026 se comprobó que
 el endpoint público devuelve metadatos OAuth, exige autenticación con `401` y publica 9

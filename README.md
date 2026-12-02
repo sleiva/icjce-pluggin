@@ -179,6 +179,10 @@ Referencias: [Hermes Desktop](https://hermes-agent.nousresearch.com/docs/user-gu
    Comprueba que determina el marco, consulta `indice_norma` antes de `leer_articulo` y
    entrega el informe con estados, fuentes, cruces y aviso final. El procedimiento completo
    está en [`tests/revisar-memoria/README.md`](tests/revisar-memoria/README.md).
+7. Comprueba la presentación: la respuesta empieza por la conclusión y un cuadro resumen con
+   indicadores (🟢 🟠 🔴 ⚪, o los estados de la revisión de la memoria), usa tablas y, si el
+   cliente lo representa, un diagrama Mermaid o una visualización cuando aclaran, y cierra con
+   las fuentes consultadas. Los enlaces no llevan negrita dentro del texto.
 
 La validación estática no prueba las respuestas normativas. El 01-10-2026 se comprobó que
 el endpoint público devuelve metadatos OAuth, exige autenticación con `401` y publica 9

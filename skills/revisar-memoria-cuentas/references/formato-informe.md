@@ -12,6 +12,10 @@ Redacta el informe en el chat con estas secciones y en este orden. Si el usuario
 
 Número de **omisiones**, de requisitos **incompletos** y de puntos **a verificar**, y los tres hallazgos más relevantes en una frase cada uno.
 
+Muéstralo como un **cuadro de mando** al inicio: una tabla con los recuentos por estado y su indicador (🔴 Omisión, 🟠 Incompleto, 🟡 A verificar, ⚪ No aplica), seguida de los hallazgos clave. Si el cliente ofrece una herramienta para crear gráficos, puedes añadir uno con las diferencias de los cruces (estados frente a memoria); nunca sustituye a las tablas de las secciones 3 y 4.
+
+En las tablas de las secciones 3 y 4, antepón al estado su indicador (por ejemplo, «🔴 Omisión»); el texto del estado sigue siendo obligatorio.
+
 ## 3. Revisión por nota
 
 | Nota del modelo | Requisito | Estado | Observación | Fuente |

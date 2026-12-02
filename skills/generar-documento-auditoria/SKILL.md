@@ -54,4 +54,12 @@ Si el entorno del chat no permite ejecutar Node o adjuntar archivos, prepara el 
 
 ## Control final
 
-Valida el JSON, genera el HTML, ábrelo si tienes navegador disponible y comprueba al menos un flujo de campos, generación y exportación. Informa brevemente qué modelo consultaste, su enlace y qué datos tendrá que rellenar el auditor. Esta habilidad produce el artefacto; usa las fuentes y el razonamiento de auditoría para preparar su contenido.
+Valida el JSON, genera el HTML, ábrelo si tienes navegador disponible y comprueba al menos un flujo de campos, generación y exportación.
+
+Presenta la entrega de forma clara y visual:
+
+1. Primera línea: el enlace al HTML, con texto plano descriptivo y sin negrita ni otro formato dentro de los corchetes (`[Abrir el asistente del informe de Talleres Ejemplo, S.L.](/ruta/asistente.html)`).
+2. Un cuadro resumen con: modelo base y su fuente (circular o guía del ICJCE con fecha y enlace), tipo de opinión o variante elegida, normativa aplicada y formatos de exportación.
+3. Una lista con los datos que tendrá que completar el auditor, agrupados como en el formulario.
+4. Si el cliente representa Mermaid, un diagrama breve del flujo (abrir el HTML → completar los campos → **Generar documento** → revisar → exportar a Word o PDF).
+5. Las circulares o guías relacionadas que condicionan el contenido, con qué aportan. Esta habilidad produce el artefacto; usa las fuentes y el razonamiento de auditoría para preparar su contenido.

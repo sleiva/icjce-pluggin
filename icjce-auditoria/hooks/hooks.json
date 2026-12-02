@@ -1,0 +1,16 @@
+{
+  "description": "Añade las pautas de presentación visual a las consultas de auditoría.",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/formato-auditoria.mjs\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

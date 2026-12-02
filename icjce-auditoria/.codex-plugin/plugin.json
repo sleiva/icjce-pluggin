@@ -1,0 +1,43 @@
+{
+  "name": "icjce-auditoria",
+  "version": "0.7.8",
+  "description": "Asistente de auditoría en España con el MCP del ICJCE: consulta normativa, prepara documentos mediante formularios HTML exportables a DOCX o PDF y revisa la memoria de las cuentas anuales frente a su marco contable.",
+  "author": {
+    "name": "sergioleivaortega",
+    "email": "sleiva@xone.es"
+  },
+  "keywords": [
+    "auditoria",
+    "icjce",
+    "nia-es",
+    "lac",
+    "mcp"
+  ],
+  "repository": "https://github.com/sleiva/icjce-pluggin",
+  "interface": {
+    "displayName": "ICJCE Auditoría",
+    "shortDescription": "Auditoría y documentos",
+    "longDescription": "Analiza consultas de auditoría en España con criterio técnico, fuentes del ICJCE y búsqueda web disponible; también prepara asistentes HTML para informes y cartas exportables. ChatGPT y la app de Claude se conectan con OAuth mediante Auth0.",
+    "developerName": "sergioleivaortega",
+    "category": "Productivity",
+    "defaultPrompt": "Analiza mi consulta de auditoría con tu conocimiento y criterio técnico. Contrasta las afirmaciones relevantes con el MCP del ICJCE y con fuentes web fiables cuando estén disponibles, especialmente si pueden haber cambiado. Aplica las fuentes al caso, distingue hechos e inferencias y cita lo que hayas consultado. Si pido un informe o carta, prepara el asistente a partir de un modelo verificado.",
+    "capabilities": []
+  },
+  "skills": "./skills",
+  "mcpServers": "./.mcp.json",
+  "hooks": {
+    "hooks": {
+      "UserPromptSubmit": [
+        {
+          "hooks": [
+            {
+              "type": "command",
+              "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/formato-auditoria.mjs\"",
+              "timeout": 5
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

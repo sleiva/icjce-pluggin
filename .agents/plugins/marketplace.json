@@ -1,0 +1,12 @@
+{
+  "name": "icjce-codex",
+  "plugins": [
+    {
+      "name": "icjce-auditoria",
+      "source": {
+        "source": "local",
+        "path": "./icjce-auditoria"
+      }
+    }
+  ]
+}
